@@ -88,7 +88,7 @@ const search = ref('')
 const dialog = ref(false)
 const editedIndex = ref(-1)
 
-// Nove varijable za paginaciju
+//varijable za paginaciju
 const totalItems = ref(0)
 const itemsPerPage = ref(5)
 const page = ref(1)
@@ -105,7 +105,7 @@ const editedItem = reactive({ ...defaultItem })
 
 const formTitle = computed(() => editedIndex.value === -1 ? 'Novi projekt' : 'Uredi projekt')
 
-// Glavna funkcija za dohvat prilagođena backend paginaciji
+//backend paginacija
 const dohvatiProjekte = async (options?: { page?: number, itemsPerPage?: number }) => {
   if (options?.page) page.value = options.page
   if (options?.itemsPerPage) itemsPerPage.value = options.itemsPerPage
@@ -126,7 +126,7 @@ const dohvatiProjekte = async (options?: { page?: number, itemsPerPage?: number 
   }
 }
 
-// Debounce pretraga (čeka 500ms nakon tipkanja prije slanja upita)
+//Debounce
 let debounceTimeout: ReturnType<typeof setTimeout> | null = null
 const onSearchInput = () => {
   if (debounceTimeout) clearTimeout(debounceTimeout)
@@ -136,7 +136,6 @@ const onSearchInput = () => {
   }, 500)
 }
 
-// SPOJENA FUNKCIJA: Ako primi 'item', otvara za uređivanje. Ako ne, otvara za dodavanje.
 const otvoriFormu = (item: any = null) => {
   if (item && item.id) {
     editedIndex.value = item.id

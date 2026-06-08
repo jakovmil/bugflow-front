@@ -67,7 +67,7 @@ const search = ref('')
 const dialog = ref(false)
 const editedIndex = ref(-1)
 
-// Varijable za paginaciju
+//varijable za paginaciju
 const totalItems = ref(0)
 const itemsPerPage = ref(5)
 const page = ref(1)
@@ -87,11 +87,10 @@ const formTitle = computed(() => editedIndex.value === -1 ? 'Novi test slučaj' 
 const snackbar = reactive({ show: false, text: '', color: 'success', icon: 'mdi-check-circle' })
 const prikaziPoruku = (tekst: string, tip: 'success' | 'error' | 'info' = 'success') => { snackbar.text = tekst; snackbar.color = tip; snackbar.icon = tip === 'success' ? 'mdi-check-circle' : (tip === 'error' ? 'mdi-alert-circle' : 'mdi-information'); snackbar.show = true }
 
-// Dohvat dropdowna se i dalje okida na mount
 onMounted(async () => { await dohvatiDropdown() })
 const dohvatiDropdown = async () => { const res = await fetch(API_PROJEKTI_DROPDOWN); projektiDropdown.value = await res.json() }
 
-// Prilagođen dohvat za paginaciju
+// paginacija
 const dohvati = async (options?: { page?: number, itemsPerPage?: number }) => {
   if (options?.page) page.value = options.page
   if (options?.itemsPerPage) itemsPerPage.value = options.itemsPerPage
@@ -108,14 +107,13 @@ const dohvati = async (options?: { page?: number, itemsPerPage?: number }) => {
   totalItems.value = data.total
 }
 
-// Debounce funkcionalnost
+//debounce
 let debounceTimeout: ReturnType<typeof setTimeout> | null = null
 const onSearchInput = () => {
   if (debounceTimeout) clearTimeout(debounceTimeout)
   debounceTimeout = setTimeout(() => { page.value = 1; dohvati() }, 500)
 }
 
-// Spojena funkcija za otvaranje forme
 const otvoriFormu = (item: any = null) => {
   if (item && item.id) {
     editedIndex.value = item.id
